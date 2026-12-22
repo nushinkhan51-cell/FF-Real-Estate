@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F&amp;F Real Estate &amp; Penthouse Builder — made by Farshid,F&amp;F</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg-deep: #060913;
+      --bg-mid: #101729;
+      --card: rgba(17, 25, 45, 0.94);
+      --border: rgba(250, 204, 21, 0.28);
+      --gold: #facc15;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+      --sky: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 18% 10%, rgba(250, 204, 21, 0.18), transparent 40%),
+        radial-gradient(circle at 84% 20%, rgba(16, 185, 129, 0.16), transparent 42%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(6, 9, 19, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 900;
+      font-size: 1.08rem;
+      letter-spacing: 0.04em;
+    }
+    .pill-gold {
+      background: linear-gradient(90deg, var(--amber), var(--gold));
+      color: #1c1917;
+      font-size: 0.68rem;
+      font-weight: 900;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+    .wallet-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .bal-chip {
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #6ee7b7;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.86rem;
+    }
+    .rent-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 0.46rem 0.9rem;
+      background: var(--gold);
+      color: #1c1917;
+      font-weight: 900;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 3.5rem;
+      display: grid;
+      gap: 1.65rem;
+    }
+    .hero-head {
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 0.45rem;
+      font-size: clamp(2rem, 5.4vw, 3.35rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ffffff, #fde68a, #facc15);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .credit {
+      display: inline-block;
+      padding: 0.3rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      color: var(--gold);
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.4rem;
+      display: grid;
+      gap: 0.95rem;
+    }
+    h2 {
+      margin: 0;
+      font-size: 1.24rem;
+      color: #ffffff;
+    }
+    label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #fde68a;
+      margin-bottom: 0.3rem;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border-radius: 11px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: #080e1c;
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.45rem;
+    }
+    .preset-chip {
+      border: 1px solid var(--border);
+      background: rgba(250, 204, 21, 0.12);
+      color: #fef08a;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .preset-chip:hover {
+      background: var(--gold);
+      color: #1c1917;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.7rem;
+    }
+    .addons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    .addon-btn {
+      padding: 0.62rem 0.7rem;
+      border-radius: 11px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(8, 14, 28, 0.85);
+      color: #cbd5e1;
+      text-align: left;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .addon-btn.active {
+      border: 2px solid var(--emerald);
+      background: rgba(16, 185, 129, 0.16);
+      color: #ecfdf5;
+    }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 0.85rem 1.15rem;
+      font-weight: 900;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-gold {
+      background: linear-gradient(90deg, var(--amber), var(--gold));
+      color: #1c1917;
+      width: 100%;
+    }
+    .btn-dark {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid var(--border) !important;
+      padding: 0.38rem 0.75rem;
+      font-size: 0.78rem;
+    }
+    /* Live Blueprint Preview Card */
+    .blueprint {
+      border-radius: 16px;
+      padding: 1.25rem;
+      background:
+        radial-gradient(circle at 85% 18%, rgba(250, 204, 21, 0.24), transparent 48%),
+        linear-gradient(145deg, #0b162c 0%, #162544 100%);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      display: grid;
+      gap: 0.75rem;
+    }
+    .bp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .bp-type {
+      background: var(--gold);
+      color: #1c1917;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .bp-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+    .bp-loc {
+      font-size: 0.88rem;
+      color: #7dd3fc;
+      font-weight: 800;
+    }
+    .bp-specs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+    .spec-box {
+      background: rgba(6, 9, 19, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 0.55rem;
+      text-align: center;
+    }
+    .spec-val {
+      display: block;
+      font-weight: 900;
+      font-size: 0.96rem;
+      color: var(--gold);
+    }
+    .spec-lbl {
+      font-size: 0.68rem;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .portfolio-list {
+      display: grid;
+      gap: 0.65rem;
+    }
+    .prop-row {
+      background: rgba(8, 14, 28, 0.86);
+      border: 1px solid rgba(250, 204, 21, 0.22);
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 0.78rem 0.95rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.86rem;
+    }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(6, 78, 59, 0.96);
+      border: 1px solid #6ee7b7;
+      color: #ecfdf5;
+      padding: 0.55rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      display: none;
+      z-index: 60;
+    }
+    .toast.show { display: block; }
+    footer {
+      text-align: center;
+      padding: 0 1.25rem 2.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    @media (max-width: 860px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .two-col, .addons-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="brand">
+      <span>&#127961; F&amp;F REAL ESTATE</span>
+      <span class="pill-gold">Penthouse Builder</span>
+    </div>
+    <div class="wallet-bar">
+      <span id="wallet-bal" class="bal-chip">Wallet: &#2547; 5,00,00,000</span>
+      <button id="collect-rent-btn" class="rent-btn" type="button">+ Collect Rent</button>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <div class="hero-head">
+      <h1>Custom Penthouse &amp; Apartment Builder</h1>
+      <div><span class="credit">made by Farshid,F&amp;F</span></div>
+    </div>
+
+    <div class="main-grid">
+      <!-- Custom Builder Form -->
+      <section class="panel" aria-label="Customize Property">
+        <h2>1. Customize Location &amp; Property Type</h2>
+
+        <div>
+          <label for="prop-name">Property Name</label>
+          <input id="prop-name" type="text" value="F&F Sky Crown Penthouse" placeholder="Name your penthouse or villa..." />
+        </div>
+
+        <div>
+          <label for="prop-location">Where Is It Located? (Type Any Area or Pick Below)</label>
+          <input id="prop-location" type="text" value="Gulshan 2 Lakeview, Dhaka" placeholder="Type any location (e.g., Gulshan, Dhanmondi, Cox's Bazar, Dubai...)" />
+          <div class="chips-row">
+            <button class="preset-chip" data-loc="Gulshan 2 Lakeview, Dhaka" type="button">Gulshan 2</button>
+            <button class="preset-chip" data-loc="Dhanmondi 27, Dhaka" type="button">Dhanmondi</button>
+            <button class="preset-chip" data-loc="Bashundhara R/A, Dhaka" type="button">Bashundhara</button>
+            <button class="preset-chip" data-loc="Marine Drive, Cox's Bazar" type="button">Cox's Bazar Beach</button>
+            <button class="preset-chip" data-loc="Pahartali Hilltop, Chattogram" type="button">Chattogram Hills</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="prop-type">What Type Is It? (Type Custom Type or Pick Below)</label>
+          <input id="prop-type" type="text" value="Triplex Sky Penthouse" placeholder="Type any property type (e.g., Duplex Penthouse, Glass Villa...)" />
+          <div class="chips-row">
+            <button class="preset-chip" data-type="Triplex Sky Penthouse" type="button">Triplex Penthouse</button>
+            <button class="preset-chip" data-type="Rooftop Pool Duplex" type="button">Rooftop Pool Duplex</button>
+            <button class="preset-chip" data-type="Sea-View Glass Villa" type="button">Sea-View Glass Villa</button>
+            <button class="preset-chip" data-type="Royal Smart Apartment" type="button">Smart Apartment</button>
+            <button class="preset-chip" data-type="Private Helipad Tower" type="button">Helipad Tower</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <label for="prop-floor">Floor Level</label>
+            <select id="prop-floor">
+              <option value="25th Floor (Sky Deck)">25th Floor (Sky Deck)</option>
+              <option value="18th Floor (Panoramic)">18th Floor (Panoramic)</option>
+              <option value="35th Floor (Cloud Penthouse)">35th Floor (Cloud Penthouse)</option>
+              <option value="Ground + Rooftop Villa">Ground + Rooftop Villa</option>
+            </select>
+          </div>
+          <div>
+            <label for="prop-beds">Bedrooms &amp; Size</label>
+            <select id="prop-beds">
+              <option value="4 Beds • 4,500 sq ft|15000000">4 Beds &bull; 4,500 sq ft</option>
+              <option value="5 Beds • 6,200 sq ft|22000000">5 Beds &bull; 6,200 sq ft</option>
+              <option value="6 Beds • 8,500 sq ft|32000000">6 Beds &bull; 8,500 sq ft</option>
+              <option value="3 Beds • 3,000 sq ft|10500000">3 Beds &bull; 3,000 sq ft</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label>2. Luxury Custom Features (Click to Toggle)</label>
+          <div id="addons-grid" class="addons-grid"></div>
+        </div>
+
+        <button id="buy-prop-btn" class="btn btn-gold" type="button">Build &amp; Buy Property &rarr;</button>
+      </section>
+
+      <!-- Live Preview & Owned Portfolio -->
+      <section class="panel" aria-label="Property Blueprint and Portfolio">
+        <h2>Live Property Blueprint</h2>
+
+        <div class="blueprint">
+          <div class="bp-top">
+            <span id="bp-type" class="bp-type">Triplex Sky Penthouse</span>
+            <span id="bp-floor" style="font-size:0.78rem;color:#fde68a;font-weight:800;">25th Floor (Sky Deck)</span>
+          </div>
+          <h3 id="bp-name" class="bp-title">F&amp;F Sky Crown Penthouse</h3>
+          <div id="bp-loc" class="bp-loc">&#128205; Gulshan 2 Lakeview, Dhaka</div>
+
+          <div class="bp-specs">
+            <div class="spec-box">
+              <span id="bp-size" class="spec-val">4 Beds</span>
+              <span class="spec-lbl">Layout</span>
+            </div>
+            <div class="spec-box">
+              <span id="bp-price" class="spec-val">&#2547; 1,50,00,000</span>
+              <span class="spec-lbl">Build Price</span>
+            </div>
+            <div class="spec-box">
+              <span id="bp-rent" class="spec-val">+&#2547; 3,50,000</span>
+              <span class="spec-lbl">Rent / Click</span>
+            </div>
+          </div>
+
+          <div id="bp-features" style="font-size:0.82rem;color:#cbd5e1;">
+            Features: Standard Luxury Finish
+          </div>
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.55rem;">
+            <strong style="font-size:0.96rem;color:#fde68a;">My Owned Properties</strong>
+            <button id="reset-btn" class="btn btn-dark" type="button">Reset Wallet</button>
+          </div>
+          <div id="portfolio-list" class="portfolio-list"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    F&amp;F Real Estate &amp; Custom Penthouse Builder (Demo App) &bull; made by Farshid,F&amp;F
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const SAVE_KEY = "ff_real_estate_v1";
+
+    const addons = [
+      { id: "pool", label: "Infinity Sky Pool", cost: 2500000 },
+      { id: "cinema", label: "Private IMAX Room", cost: 1800000 },
+      { id: "helipad", label: "Rooftop Helipad", cost: 4000000 },
+      { id: "garage", label: "6-Car Glass Garage", cost: 2200000 },
+      { id: "gaming", label: "PS5 Pro Gaming Lounge", cost: 900000 },
+      { id: "garden", label: "Hanging Sky Garden", cost: 1200000 }
+    ];
+
+    let selectedAddons = new Set(["pool"]);
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Number.isFinite(Number(parsed.wallet)) && Array.isArray(parsed.properties)) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return {
+        wallet: 50000000,
+        properties: []
+      };
+    }
+
+    let state = loadState();
+    function persist() {
+      try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function calcBuildPrice() {
+      const base = Number(document.getElementById("prop-beds").value.split("|")[1]) || 15000000;
+      let extra = 0;
+      addons.forEach((a) => {
+        if (selectedAddons.has(a.id)) extra += a.cost;
+      });
+      return base + extra;
+    }
+
+    function updatePreview() {
+      const name = document.getElementById("prop-name").value.trim() || "Custom F&F Penthouse";
+      const loc = document.getElementById("prop-location").value.trim() || "Dhaka, Bangladesh";
+      const type = document.getElementById("prop-type").value.trim() || "Luxury Penthouse";
+      const floor = document.getElementById("prop-floor").value;
+      const bedLabel = document.getElementById("prop-beds").value.split("|")[0];
+      const price = calcBuildPrice();
+      const rent = Math.round(price * 0.025);
+
+      document.getElementById("bp-name").textContent = name;
+      document.getElementById("bp-loc").textContent = `📍 ${loc}`;
+      document.getElementById("bp-type").textContent = type;
+      document.getElementById("bp-floor").textContent = floor;
+      document.getElementById("bp-size").textContent = bedLabel.split("•")[0].trim();
+      document.getElementById("bp-price").textContent = `৳ ${price.toLocaleString()}`;
+      document.getElementById("bp-rent").textContent = `+৳ ${rent.toLocaleString()}`;
+
+      const pickedNames = addons.filter((a) => selectedAddons.has(a.id)).map((a) => a.label);
+      document.getElementById("bp-features").textContent = pickedNames.length
+        ? `Features: ${pickedNames.join(" • ")}`
+        : "Features: Standard Luxury Finish";
+    }
+
+    function renderAddons() {
+      const grid = document.getElementById("addons-grid");
+      grid.innerHTML = "";
+      addons.forEach((a) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "addon-btn" + (selectedAddons.has(a.id) ? " active" : "");
+        btn.innerHTML = `<span>${a.label}</span><span style="color:#facc15;">+৳${(a.cost / 100000).toFixed(0)}L</span>`;
+        btn.onclick = () => {
+          if (selectedAddons.has(a.id)) selectedAddons.delete(a.id);
+          else selectedAddons.add(a.id);
+          renderAddons();
+          updatePreview();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderPortfolio() {
+      document.getElementById("wallet-bal").textContent = `Wallet: ৳ ${state.wallet.toLocaleString()}`;
+      const list = document.getElementById("portfolio-list");
+      list.innerHTML = "";
+
+      if (!state.properties.length) {
+        list.innerHTML = '<div class="prop-row"><span style="color:#94a3b8;">No properties built yet — customize your location &amp; type above and click Build &amp; Buy!</span></div>';
+        return;
+      }
+
+      state.properties.forEach((p) => {
+        const row = document.createElement("div");
+        row.className = "prop-row";
+        row.innerHTML = `
+          <div>
+            <strong>${p.name}</strong> <span style="color:#fde68a;font-size:0.78rem;">(${p.type})</span>
+            <div style="font-size:0.78rem;color:#7dd3fc;">📍 ${p.loc} &bull; ${p.floor}</div>
+          </div>
+          <span style="color:#6ee7b7;font-weight:900;">+&#2547; ${p.rent.toLocaleString()} rent</span>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    document.querySelectorAll("[data-loc]").forEach((btn) => {
+      btn.onclick = () => {
+        document.getElementById("prop-location").value = btn.dataset.loc;
+        updatePreview();
+      };
+    });
+
+    document.querySelectorAll("[data-type]").forEach((btn) => {
+      btn.onclick = () => {
+        document.getElementById("prop-type").value = btn.dataset.type;
+        updatePreview();
+      };
+    });
+
+    ["prop-name", "prop-location", "prop-type"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updatePreview);
+    });
+    ["prop-floor", "prop-beds"].forEach((id) => {
+      document.getElementById(id).addEventListener("change", updatePreview);
+    });
+
+    document.getElementById("buy-prop-btn").onclick = () => {
+      const price = calcBuildPrice();
+      if (state.wallet < price) {
+        return showToast("Not enough Taka! Click + Collect Rent at the top.");
+      }
+      const name = document.getElementById("prop-name").value.trim() || "Custom F&F Penthouse";
+      const loc = document.getElementById("prop-location").value.trim() || "Dhaka, Bangladesh";
+      const type = document.getElementById("prop-type").value.trim() || "Luxury Penthouse";
+      const floor = document.getElementById("prop-floor").value;
+      const rent = Math.round(price * 0.025);
+
+      state.wallet -= price;
+      state.properties.unshift({ name, loc, type, floor, price, rent });
+      persist();
+      renderPortfolio();
+      showToast(`Built & purchased ${name} in ${loc}!`);
+    };
+
+    document.getElementById("collect-rent-btn").onclick = () => {
+      if (!state.properties.length) {
+        state.wallet += 2500000;
+        persist();
+        renderPortfolio();
+        return showToast("+৳ 25,00,000 starter grant collected!");
+      }
+      const totalRent = state.properties.reduce((sum, p) => sum + p.rent, 0);
+      state.wallet += totalRent;
+      persist();
+      renderPortfolio();
+      showToast(`Collected +৳ ${totalRent.toLocaleString()} rent from ${state.properties.length} property(s)!`);
+    };
+
+    document.getElementById("reset-btn").onclick = () => {
+      state = { wallet: 50000000, properties: [] };
+      persist();
+      renderPortfolio();
+      showToast("Wallet reset to ৳ 5,00,00,000");
+    };
+
+    renderAddons();
+    updatePreview();
+    renderPortfolio();
+  </script>
+</body>
+</html>
